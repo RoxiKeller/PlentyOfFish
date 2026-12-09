@@ -13,10 +13,11 @@ public class FishGenerator : MonoBehaviour
         FishData fish = GenerateFish();
 
         Debug.Log(
-        $"Name: {fish.fishName}\n" +
-        $"Personality: {fish.personality.personalityName}\n" +
-        $"Career: {fish.career}\n" +
-        $"Interests: {string.Join(", ", fish.interests)}"
+            $"Name: {fish.fishName}\n" +
+            $"Personality: {fish.personality.personalityName}\n" +
+            $"Career: {fish.career.careerName}\n" +
+            $"Career Level: {fish.career.level}\n" +
+            $"Interests: {string.Join(", ", fish.interests)}"
         );
     }
 
@@ -56,9 +57,31 @@ public class FishGenerator : MonoBehaviour
             fishName = fishNames[Random.Range(0, fishNames.Length)],
             personality = personality,
             interests = interests.ToArray(),
-            career = personality.careers[
-                Random.Range(0, personality.careers.Length)
-            ]
+            career = GenerateCareer(personality)
         };
+    }
+
+    private FishCareer GenerateCareer(FishPersonality personality)
+    {
+        float roll = Random.value;
+
+        CareerLevel level;
+
+        if (roll < 0.3f)
+            level = CareerLevel.Meh;
+        else if (roll < 0.8f)
+            level = CareerLevel.Ok;
+        else
+            level = CareerLevel.Great;
+
+        FishCareer[] pool = personality.careers
+            .Where(c => c.level == level)
+            .ToArray();
+
+        // Fallback if no careers exist for this level
+        if (pool.Length == 0)
+            pool = personality.careers;
+
+        return pool[Random.Range(0, pool.Length)];
     }
 }

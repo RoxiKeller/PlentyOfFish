@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Sporty
   m_EditorClassIdentifier: 
   personalityName: Sporty
-  description: 
   interests:
   - Swimming races
   - Current surfing
   - Finball
   careers:
-  - Professional Swimmer
-  - Personal Trainer
+  - careerName: Ball collector
+    level: 0
+  - careerName: Personal trainer
+    level: 1
+  - careerName: Olympic swimmer
+    level: 2

@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Geeky
   m_EditorClassIdentifier: 
   personalityName: Geeky
-  description: 
   interests:
   - Marine history
   - Collecting shells
   - Puzzles
   careers:
-  - Programmer
-  - Scientist
+  - careerName: Comic book shop clerk
+    level: 0
+  - careerName: Software developer
+    level: 1
+  - careerName: Cybersecurity expert
+    level: 2

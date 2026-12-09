@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Adventurous
   m_EditorClassIdentifier: 
   personalityName: Adventurous
-  description: 
   interests:
   - Shipwreck exploration
   - Cave diving
   - Treasure hunting
   careers:
-  - Treasure Hunter
-  - Explorer
+  - careerName: Bait shop assistant
+    level: 0
+  - careerName: Tour guide
+    level: 1
+  - careerName: Marine explorer
+    level: 2
