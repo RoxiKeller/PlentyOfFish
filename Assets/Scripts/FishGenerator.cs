@@ -7,6 +7,9 @@ public class FishGenerator : MonoBehaviour
     [SerializeField] private FishPersonality[] personalities;
     [SerializeField] private string[] fishNames;
     [SerializeField] private string[] careers;
+    [SerializeField] private int fishSpriteCount = 4;
+    [SerializeField] private Color[] fillColors;
+    [SerializeField] private Color[] accentColors;
 
     private void Start()
     {
@@ -57,8 +60,25 @@ public class FishGenerator : MonoBehaviour
             fishName = fishNames[Random.Range(0, fishNames.Length)],
             personality = personality,
             interests = interests.ToArray(),
-            career = GenerateCareer(personality)
+            career = GenerateCareer(personality),
+
+            // Generate the fish's appearance
+            spriteIndex = Random.Range(0, fishSpriteCount),
+            fillColor = GetRandomColor(fillColors),
+            accentColor = GetRandomColor(accentColors)
         };
+    }
+
+    private Color GetRandomColor(Color[] colors)
+    {
+        if (colors.Length > 0)
+            return colors[Random.Range(0, colors.Length)];
+
+        return Random.ColorHSV(
+            0f, 1f,
+            0.6f, 1f,
+            0.7f, 1f
+        );
     }
 
     private FishCareer GenerateCareer(FishPersonality personality)
