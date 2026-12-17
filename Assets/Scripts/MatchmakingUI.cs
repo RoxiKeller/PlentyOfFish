@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MatchmakingUI : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class MatchmakingUI : MonoBehaviour
     [SerializeField] private FishProfileUI playerFishProfile;
     [SerializeField] private FishProfileUI selectedFishProfile;
 
+    [Header("Date")]
+    [SerializeField] private DateUI dateUI;
+    [SerializeField] private Button beginDateButton;
+
     private FishData playerFish;
     private FishData selectedFish;
 
@@ -25,6 +30,8 @@ public class MatchmakingUI : MonoBehaviour
         selectedFishProfile.gameObject.SetActive(false);
 
         GenerateFishList();
+
+        beginDateButton.interactable = false;
     }
 
     private void GenerateFishList()
@@ -50,5 +57,15 @@ public class MatchmakingUI : MonoBehaviour
 
         playerFishProfile.Display(playerFish, selectedFish);
         selectedFishProfile.Display(selectedFish, playerFish);
+
+        beginDateButton.interactable = true;
+    }
+
+    public void BeginDate()
+    {
+        if (selectedFish == null)
+            return;
+
+        dateUI.BeginDate(playerFish, selectedFish);
     }
 }

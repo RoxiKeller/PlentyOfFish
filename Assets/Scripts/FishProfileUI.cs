@@ -11,7 +11,7 @@ public class FishProfileUI : MonoBehaviour
     [SerializeField] private TMP_Text careerLevel;
     [SerializeField] private TMP_Text[] interests;
 
-    [SerializeField] private Color normalColor = Color.white;
+    [SerializeField] private Color normalColor = Color.black;
     [SerializeField] private Color matchingColor = Color.green;
 
     public void Display(FishData fish, FishData other = null)
