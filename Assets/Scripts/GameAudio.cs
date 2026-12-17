@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -10,29 +11,37 @@ public class GameAudio : MonoBehaviour
     public const string SfxVolume = "SfxVolume";
 
     private const float DefaultVolume = 0.8f;
+    private const float MusicFadeDuration = 1.8f;
 
     [SerializeField] private AudioMixer mixer;
     [SerializeField] private AudioMixerGroup musicGroup;
     [SerializeField] private AudioMixerGroup sfxGroup;
+    [SerializeField] private AudioClip sceneMusic;
 
     private static GameAudio instance;
+    private AudioSource musicSource;
+    private Scene musicScene;
 
     public static AudioMixerGroup Music => instance != null ? instance.musicGroup : null;
     public static AudioMixerGroup Sfx => instance != null ? instance.sfxGroup : null;
 
     private void Awake()
     {
-        if (instance != null && instance != this)
+        Scene scene = gameObject.scene;
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+            ApplyAll();
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            RouteSceneAudio();
+        }
+        else
         {
             Destroy(gameObject);
-            return;
         }
 
-        instance = this;
-        DontDestroyOnLoad(gameObject);
-        ApplyAll();
-        SceneManager.sceneLoaded += OnSceneLoaded;
-        RouteSceneAudio();
+        instance.PlaySceneMusic(scene, sceneMusic);
     }
 
     private void OnDestroy()
@@ -74,6 +83,21 @@ public class GameAudio : MonoBehaviour
         return Get(SfxVolume);
     }
 
+    public static void FadeOutMusic(float duration)
+    {
+        if (instance == null || instance.musicSource == null)
+            return;
+
+        AudioSource source = instance.musicSource;
+        instance.musicSource = null;
+        source.DOKill();
+        source.DOFade(0f, duration)
+            .SetEase(Ease.InOutSine)
+            .SetUpdate(true)
+            .SetLink(instance.gameObject)
+            .OnComplete(() => Destroy(source));
+    }
+
     private static void Set(string parameter, float linear)
     {
         linear = Mathf.Clamp01(linear);
@@ -90,6 +114,33 @@ public class GameAudio : MonoBehaviour
     {
         ApplyAll();
         RouteSceneAudio();
+
+        if (mode == LoadSceneMode.Single && scene != musicScene)
+            FadeOutMusic(MusicFadeDuration);
+    }
+
+    private void PlaySceneMusic(Scene scene, AudioClip clip)
+    {
+        musicScene = scene;
+        if (musicSource != null && musicSource.clip == clip)
+            return;
+
+        FadeOutMusic(MusicFadeDuration);
+        if (clip == null)
+            return;
+
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.playOnAwake = false;
+        musicSource.clip = clip;
+        musicSource.loop = true;
+        musicSource.spatialBlend = 0f;
+        musicSource.outputAudioMixerGroup = musicGroup;
+        musicSource.volume = 0f;
+        musicSource.Play();
+        musicSource.DOFade(1f, MusicFadeDuration)
+            .SetEase(Ease.InOutSine)
+            .SetUpdate(true)
+            .SetLink(gameObject);
     }
 
     private void ApplyAll()

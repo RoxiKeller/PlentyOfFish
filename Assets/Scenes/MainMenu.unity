@@ -754,6 +754,7 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: a1b2c3d4e5f64789a0b1c2d3e4f50617, type: 2}
   musicGroup: {fileID: 24300003, guid: a1b2c3d4e5f64789a0b1c2d3e4f50617, type: 2}
   sfxGroup: {fileID: 24300004, guid: a1b2c3d4e5f64789a0b1c2d3e4f50617, type: 2}
+  sceneMusic: {fileID: 8300000, guid: 1ed186e85bd858d4e8354a9c716cbe31, type: 3}
 --- !u!1 &711626418
 GameObject:
   m_ObjectHideFlags: 0
